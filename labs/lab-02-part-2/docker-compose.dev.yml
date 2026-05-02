@@ -1,0 +1,22 @@
+﻿services:
+  api:
+    volumes:
+      - ./services/api:/app
+    ports:
+      - "3000:3000"
+    environment:
+      UVICORN_RELOAD: "true"
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "3000", "--reload"]
+
+  worker:
+    volumes:
+      - ./services/api:/app
+
+  rabbitmq:
+    ports:
+      - "15672:15672"
+
+  minio:
+    ports:
+      - "9000:9000"
+      - "9001:9001"

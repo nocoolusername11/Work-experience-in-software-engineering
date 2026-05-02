@@ -1,0 +1,45 @@
+﻿openapi: 3.0.3
+info:
+  title: Comment Service API
+  version: 1.0.0
+paths:
+  /health:
+    get:
+      summary: Health
+      responses:
+        "200": { description: OK }
+  /comments:
+    post:
+      summary: Створити коментар
+      responses:
+        "201": { description: Created }
+    get:
+      summary: Список коментарів за postId
+      parameters:
+        - in: query
+          name: postId
+          required: true
+          schema: { type: integer }
+      responses:
+        "200": { description: OK }
+  /comments/count:
+    get:
+      summary: Кількість коментарів
+      parameters:
+        - in: query
+          name: postId
+          required: true
+          schema: { type: integer }
+      responses:
+        "200": { description: OK }
+  /comments/{id}:
+    delete:
+      summary: Видалити коментар
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        "204": { description: Deleted }
+        "404": { description: Not found }

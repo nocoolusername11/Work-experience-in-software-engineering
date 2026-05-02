@@ -1,0 +1,54 @@
+﻿version: "3.9"
+
+services:
+  gateway:
+    image: nginx:1.25-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./gateway/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - post-service
+      - comment-service
+    networks:
+      - app-net
+
+  post-service:
+    build: ./services/post-service
+    environment:
+      PORT: 3001
+      REDIS_URL: redis://redis:6379
+      COMMENT_SERVICE_URL: http://comment-service:3002
+      DB_PATH: /data/posts.db
+    volumes:
+      - post_data:/data
+    depends_on:
+      - redis
+    networks:
+      - app-net
+
+  comment-service:
+    build: ./services/comment-service
+    environment:
+      PORT: 3002
+      REDIS_URL: redis://redis:6379
+      DB_PATH: /data/comments.db
+    volumes:
+      - comment_data:/data
+    depends_on:
+      - redis
+    networks:
+      - app-net
+
+  redis:
+    image: redis:7-alpine
+    networks:
+      - app-net
+
+volumes:
+  post_data:
+  comment_data:
+
+networks:
+  app-net:
+    driver: bridge

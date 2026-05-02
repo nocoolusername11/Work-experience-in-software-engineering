@@ -1,0 +1,55 @@
+﻿openapi: 3.0.3
+info:
+  title: Post Service API
+  version: 1.0.0
+paths:
+  /health:
+    get:
+      summary: Health
+      responses:
+        "200": { description: OK }
+  /posts:
+    get:
+      summary: Список постів
+      parameters:
+        - in: query
+          name: author
+          schema: { type: string }
+        - in: query
+          name: tag
+          schema: { type: string }
+      responses:
+        "200": { description: OK }
+    post:
+      summary: Створити пост
+      responses:
+        "201": { description: Created }
+  /posts/{id}:
+    get:
+      summary: Деталі поста
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        "200": { description: OK }
+        "404": { description: Not found }
+    put:
+      summary: Оновити пост
+      responses:
+        "200": { description: OK }
+    delete:
+      summary: Видалити пост
+      responses:
+        "204": { description: Deleted }
+  /posts/{id}/publish:
+    post:
+      summary: Опублікувати пост
+      responses:
+        "200": { description: OK }
+  /posts/{id}/comment-count:
+    get:
+      summary: Лічильник коментарів
+      responses:
+        "200": { description: OK }

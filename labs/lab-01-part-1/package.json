@@ -1,0 +1,13 @@
+﻿{
+  "name": "lab-01-part-1-variant-2",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Markdown-процесор (варіант 2)",
+  "type": "commonjs",
+  "scripts": {
+    "stats": "node src/cli.js stats sample.md",
+    "toc": "node src/cli.js toc sample.md",
+    "check-links": "node src/cli.js check-links sample.md",
+    "to-html": "node src/cli.js to-html sample.md --out output.html"
+  }
+}
